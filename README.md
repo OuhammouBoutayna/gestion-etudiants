@@ -1,0 +1,1 @@
+![CI](https://github.com/OuhammouBoutayna/gestion-etudiants/actions/workflows/ci.yml/badge.svg)
