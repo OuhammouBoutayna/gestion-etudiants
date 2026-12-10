@@ -43,4 +43,8 @@ public class HomePage {
                 .map(WebElement::getText)
                 .toList();
     }
+    // Recharger la page (comme F5)
+    public void recharger() {
+        driver.navigate().refresh();
+    }
 }

@@ -62,6 +62,11 @@ public class UiSteps {
         attendre().until(d -> page.noms().stream().anyMatch(texte -> texte.contains(nom)));
     }
 
+    @Quand("je recharge la page")
+    public void jeRechargeLaPage() {
+        page.recharger();
+    }
+
     @Alors("le message affiché est {string}")
     public void leMessageAfficheEst(String message) {
         attendre().until(d -> message.equals(d.findElement(By.id("message")).getText()));
