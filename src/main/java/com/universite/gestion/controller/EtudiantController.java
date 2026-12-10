@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/etudiants")
@@ -31,4 +32,18 @@ public class EtudiantController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+    // CREATE : ajouter un étudiant
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Etudiant ajouter(@Valid @RequestBody Etudiant etudiant) {
+        return repository.save(etudiant);
+    }
+
+    // DELETE : supprimer un étudiant
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Long id) {
+        repository.deleteById(id);
+    }
+
 }
