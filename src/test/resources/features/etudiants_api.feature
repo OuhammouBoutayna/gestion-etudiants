@@ -26,9 +26,10 @@ Fonctionnalité: Gestion des étudiants via l'API
     Quand je supprime l'étudiant d'email "sara@univ.ma"
     Alors la liste contient 0 étudiant
 
-  Plan du Scénario: Refuser un email invalide
-    Quand j'ajoute l'étudiant "Karim" avec l'email "<email>"
-    Alors la réponse a le code 400
+    Plan du Scénario: Refuser un email invalide
+      Quand j'ajoute l'étudiant "Karim" avec l'email "<email>"
+      Alors l'inscription est refusée
+      Et la liste contient 0 étudiant
 
     Exemples:
       | email        |

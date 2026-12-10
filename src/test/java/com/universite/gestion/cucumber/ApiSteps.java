@@ -76,4 +76,9 @@ public class ApiSteps {
                 .build();
         reponse = client.send(requete, HttpResponse.BodyHandlers.ofString());
     }
+
+    @Alors("l'inscription est refusée")
+    public void lInscriptionEstRefusee() {
+        assertEquals(400, reponse.statusCode());
+    }
 }
