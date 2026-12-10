@@ -21,6 +21,11 @@ Fonctionnalité: Gestion des étudiants via l'API
     Alors la réponse a le code 400
     Et le message d'erreur est "Le nom est obligatoire"
 
+  Scénario: Supprimer un étudiant
+    Soit l'étudiant "Sara Alaoui" avec l'email "sara@univ.ma" existe
+    Quand je supprime l'étudiant d'email "sara@univ.ma"
+    Alors la liste contient 0 étudiant
+
   Plan du Scénario: Refuser un email invalide
     Quand j'ajoute l'étudiant "Karim" avec l'email "<email>"
     Alors la réponse a le code 400

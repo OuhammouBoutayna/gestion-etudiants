@@ -39,4 +39,11 @@ public class EtudiantController {
         return repository.save(etudiant);
     }
 
+    // DELETE : supprimer un étudiant
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void supprimer(@PathVariable Long id) {
+        repository.deleteById(id);
+    }
+
 }
