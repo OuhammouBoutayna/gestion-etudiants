@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/etudiants")
@@ -34,7 +35,7 @@ public class EtudiantController {
     // CREATE : ajouter un étudiant
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Etudiant ajouter(@RequestBody Etudiant etudiant) {
+    public Etudiant ajouter(@Valid @RequestBody Etudiant etudiant) {
         return repository.save(etudiant);
     }
 
