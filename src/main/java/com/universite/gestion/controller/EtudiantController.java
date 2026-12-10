@@ -31,4 +31,11 @@ public class EtudiantController {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+    // CREATE : ajouter un étudiant
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public Etudiant ajouter(@RequestBody Etudiant etudiant) {
+        return repository.save(etudiant);
+    }
+
 }
