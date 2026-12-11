@@ -1,6 +1,7 @@
 package com.universite.gestion.cucumber;
 
 import io.cucumber.java.After;
+import org.openqa.selenium.StaleElementReferenceException;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import io.cucumber.java.fr.Alors;
@@ -79,11 +80,29 @@ public class UiSteps {
     }
 
     private WebDriverWait attendre() {
-        return new WebDriverWait(driver, Duration.ofSeconds(5));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        wait.ignoring(StaleElementReferenceException.class);
+        return wait;
     }
 
     private String baseUrl() {
         String externe = System.getProperty("app.baseUrl");
         return externe != null ? externe : "http://localhost:" + port;
+    }
+
+    private String nomAjoute;
+
+    @Quand("j'ajoute depuis l'interface un étudiant avec un email unique")
+    public void jAjouteUnEtudiantUnique() {
+        String suffixe = String.valueOf(System.currentTimeMillis());
+        nomAjoute = "Smoke " + suffixe;
+        saisir("nom", nomAjoute);
+        saisir("email", "smoke" + suffixe + "@univ.ma");
+        driver.findElement(By.id("ajouter")).click();
+    }
+
+    @Alors("l'étudiant ajouté apparaît dans la liste affichée")
+    public void lEtudiantAjouteApparait() {
+        lEtudiantApparait(nomAjoute);
     }
 }
